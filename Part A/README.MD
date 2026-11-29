@@ -17,7 +17,7 @@ We used the official BloodMNIST splits at **128 × 128 RGB**. We verified the im
 
 We kept the first occurrence of each identical image in train → validation → test order, using the original row order within each split. One excluded test duplicate had a conflicting label. The retained image kept its original label, and the split manifest records both labels. Validation and test labels had no influence on which training rows we kept. The retained splits contained zero exact pixel duplicates. [Split manifest](results%204/split_manifest.json)
 
-The archive provides images and labels, so patient and source overlap could not be verified. The shared template audit flagged five of the 3,421 official test images as near-twins of training images. Similar training images could make test performance look better. We did not verify whether those images remained after exact duplicate removal or measure their effect on the score. [Shared template audit](../lab_results/C5_summary.md)
+The archive provides images and labels, so patient and source overlap could not be verified. The shared template audit flagged five official test images as potential near-twins of training images. The Part B notebook confirmed that all five pairs were exact pixel duplicates, and the Part A split manifest confirms that all five flagged test images were excluded from the retained test split. The similarity screen found no non-identical pairs at the tested threshold. [Shared template audit](../lab_results/C5_summary.md) · [Part A split manifest](results%204/split_manifest.json) [Shared template audit](../lab_results/C5_summary.md)
 
 ### Example images
 
