@@ -23,7 +23,7 @@ We investigated approaches to classifying eight blood cell types from RGB micros
 
 ## 1 · The biomedical problem (15%, with Section 2)
 
-- **Clinical question** — How effectively can CNN-based models classify eight types of blood cells from microscopy images?
+ - **Clinical question** — How effectively can a CNN trained from scratch and an ImageNet-pretrained ResNet-18 classify eight blood cell types from microscopy images?
 - **Task** — Multiclass image classification. Each input is an RGB microscopy image of an individual blood cell, and the model predicts one of eight class labels.
 - **Why it is hard** — Some cell types differ in subtle features such as nucleus shape, staining patterns and cellular texture. Class frequencies also vary, so overall accuracy can hide errors concentrated in individual classes.
 - **Focus class (immature granulocytes)** — We pay particular attention to immature granulocytes because they can be confused with other granulocyte types, especially neutrophils. We examine recall alongside precision to see how often the model finds immature granulocytes and how often that label is correct.
@@ -42,7 +42,7 @@ We investigated approaches to classifying eight blood cell types from RGB micros
 | Part B preprocessing | Images resized to 224 × 224 with ImageNet normalisation. Training augmentation included horizontal and vertical flips and rotation up to ±15°. |
 | Deep Learning project | The separate Deep Learning project used EuroSAT satellite images. |
 
-Both parts started with the official BloodMNIST splits and removed exact pixel duplicates before preprocessing. After duplicate removal, the retained dataset contained 11,951 training images, 1,709 validation images and 3,415 test images for each part.
+The dataset was examined for potential duplicate images across the training and testing sets. The initial investigation identified five potential near-duplicate pairs. Direct pixel-level comparison subsequently confirmed that all five pairs were exact duplicates. These duplicates were addressed during the data-cleaning process before model development. However, patient-level or source-level overlap could not be assessed because the dataset does not provide patient or source identifiers.
 
 | Split | Official images | Retained after duplicate removal | Excluded |
 | --- | ---: | ---: | ---: |
@@ -60,6 +60,10 @@ The retained Part A splits contained zero exact pixel duplicates within or acros
 *Figure 1. Representative 128 × 128 RGB images from the retained Part A training split.*
 
 Part B used the same retained, duplicate-free training, validation and test splits as Part A. For ResNet-18, images were resized from 128 × 128 to 224 × 224 pixels and normalised using ImageNet mean and standard deviation. Training images were augmented using random horizontal and vertical flips and rotations of up to ±15°. Validation and test images were resized and normalised without random augmentation.
+![Representative BloodMNIST images across eight classes](./Part_B_ResNet18_BloodMNIST/figures/bloodmnist_sample_images.png)
+
+*Figure 2. Representative RGB images from the cleaned BloodMNIST training set, showing three samples from each of the eight blood-cell classes used in the Part B experiment.*
+
 
 ## 3 · Experimental design (15%)
 
