@@ -257,7 +257,7 @@ Although the fine-tuned model achieved high classification performance on the cl
 
 - **Dataset generalisation:** The experiments used one public benchmark dataset. Performance on images from other hospitals, laboratories, patient populations, microscopes or staining protocols has not been established.
 - **Patient-level independence:** Patient and source identifiers were unavailable, so patient-level separation across dataset splits could not be independently verified.
-- **Near-duplicate images:** The dataset audit identified five potential near-twin relationships between training and test images. Their potential influence on test performance should be considered.
+- **Near-duplicate images:** The initial audit identified five potential near-twin pairs between the training and testing sets. Pixel-level comparison confirmed that all five were exact duplicates, which were removed during the duplicate-removal procedure. Patient-level or source-level overlap could not be verified because the dataset does not provide patient or source identifiers.
 - **Class similarity:** Remaining confusion between neutrophils and immature granulocytes indicates that some visually similar categories remain challenging.
 - **Explainability:** Grad-CAM provides qualitative visualisations but cannot establish that the model relies on clinically meaningful biological features.
 - **Limited repeated runs:** Three random seeds provide an indication of consistency, but additional runs would provide stronger evidence of reproducibility.
