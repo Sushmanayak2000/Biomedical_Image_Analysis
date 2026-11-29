@@ -197,6 +197,8 @@ We evaluated both ResNet-18 configurations on the same duplicate-cleaned test se
 
 Fine-tuning improved test accuracy by 9.84 percentage points and macro F1 by 10.80 percentage points. The low standard deviations across the three runs indicate consistent performance. Overall, adapting the pretrained backbone to BloodMNIST substantially improved classification compared with training only the final classification layer.
 
+A paired bootstrap analysis using 2,000 resamples further supported this improvement. The mean accuracy difference between the fine-tuned and frozen models was 9.82 percentage points (95% CI: 8.87–10.80), while the macro F1 difference was 10.79 percentage points (95% CI: 9.75–11.84). Both confidence intervals were above zero, supporting the observed improvement with fine-tuning.
+
 ![Training and validation loss curves for frozen and fine-tuned ResNet-18](./Part_B_ResNet18_BloodMNIST/figures/loss_curves_comparison.png)
 
 *Figure 6. Training and validation loss curves for frozen and fine-tuned ResNet-18 across three random seeds over 10 epochs.*
@@ -207,11 +209,11 @@ For each run, we selected the checkpoint with the highest validation accuracy an
 
 The fine-tuned model achieved improved performance across all eight classes. However, the confusion matrices revealed that some visually similar cell types remained challenging. The most frequent error was neutrophils classified as immature granulocytes (51 errors across three seeds), followed by immature granulocytes classified as neutrophils (21 errors). Other recurring errors included monocytes classified as immature granulocytes (11) and erythroblasts classified as immature granulocytes (9).
 
-These errors indicate that the distinction between neutrophils and immature granulocytes remained particularly challenging. The 51 neutrophil-to-immature-granulocyte errors represented approximately 2.56% of pooled neutrophil test predictions across the three runs, while the reverse errors represented approximately 1.21% of pooled immature-granulocyte predictions.
+These errors indicate that the distinction between neutrophils and immature granulocytes remained particularly challenging. The 51 neutrophil-to-immature-granulocyte errors represented approximately 2.56% of pooled true neutrophil test instances across the three runs, while the reverse errors represented approximately 1.21% of pooled true immature-granulocyte test instances.
 
 ![Aggregated confusion matrix for fine-tuned ResNet-18 across three random seeds](./Part_B_ResNet18_BloodMNIST/figures/aggregated_finetuned_confusion_matrix.png)
 
-*Figure 6. Aggregated confusion matrix for the fine-tuned ResNet-18 across seeds 42, 43 and 44. Rows represent true classes and columns represent predicted classes.*
+*Figure 7. Aggregated confusion matrix for the fine-tuned ResNet-18 across seeds 42, 43 and 44. Rows represent true classes and columns represent predicted classes.*
 
 #### Focus-class analysis: Immature granulocytes
 
@@ -237,6 +239,8 @@ Despite its strong test performance, the model has several limitations:
 - **Class similarity:** Remaining confusion between neutrophils and immature granulocytes suggests that visually similar cell categories are still challenging to distinguish.
 
 - **Pretraining limitations:** ImageNet features were originally learned from natural images rather than blood-cell microscopy. The improvement after fine-tuning suggests that adapting these features to the target dataset was important.
+
+- **Training configuration:** The frozen and fine-tuned models used different learning rates (0.001 and 0.0001, respectively). Therefore, the observed performance difference reflects the combined training configurations and cannot be attributed exclusively to unfreezing the backbone.
 
 - **Explainability:** Grad-CAM highlights image regions influencing predictions, but it cannot prove that the model relies on biologically meaningful features.
 
@@ -275,7 +279,7 @@ Incorrect cell labels could affect clinical interpretation. BloodMNIST lacks pat
 
 ### Part B
 
-We used Gradient-weighted Class Activation Mapping (Grad-CAM) to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Grad-CAM was implemented using the final convolutional layer (layer4) of ResNet-18. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
+We used Gradient-weighted Class Activation Mapping (Grad-CAM) to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Grad-CAM was implemented using the final residual block (layer4[-1]) of ResNet-18.. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
 
 ![Grad-CAM visualisations of correctly classified blood-cell images](./Part_B_ResNet18_BloodMNIST/figures/gradcam_correct_predictions.png)
 
