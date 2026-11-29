@@ -123,7 +123,7 @@ The fine-tuned Part B setup achieved **98.81% test accuracy**, compared with **9
    python -m pip install -r requirements.txt
    ```
 
-2. Open [`PartA_cnn-4.ipynb`](PartA_cnn-4.ipynb) in JupyterLab on Compute Data Lab with a CUDA-enabled PyTorch kernel. The original runs used an NVIDIA RTX A6000 with PyTorch 2.9.1 and CUDA 12.8. [Run configuration](results%204/run_config.json)
+2. Open [`PartA_cnn_4.ipynb`](PartA_cnn_4.ipynb) in JupyterLab on Compute Data Lab with a CUDA-enabled PyTorch kernel. The original runs used an NVIDIA RTX A6000 with PyTorch 2.9.1 and CUDA 12.8. [Run configuration](results%204/run_config.json)
 3. Run the notebook from a fresh kernel. It verifies CUDA, downloads BloodMNIST at 128 × 128, audits the splits, and trains the six paired runs. The training cell resumes interrupted runs from the last saved epoch and reuses completed runs when the saved configuration matches.
 4. Review the validation results, freeze the settings and selected checkpoints, run final test evaluation, and verify the saved outputs.
 
@@ -132,7 +132,7 @@ The fine-tuned Part B setup achieved **98.81% test accuracy**, compared with **9
 ```text
 Part A/
 ├── README.MD
-├── PartA_cnn-4.ipynb
+├── PartA_cnn_4.ipynb
 ├── requirements.txt
 └── results 4/
     ├── split_manifest.json
