@@ -77,7 +77,7 @@ We ran both conditions for seeds 42, 43 and 44. Within each pair, we matched ini
 
 ![Original training images and random flip examples](./Part%20A/results%204/augmentation_preview.png)
 
-*Figure 2. The first column shows the original image. The other columns show independent draws from the augmentation pipeline.*
+*Figure 3. The first column shows the original image. The other columns show independent draws from the augmentation pipeline.*
 
 ### Part B · Transfer learning with ResNet-18
 
@@ -160,7 +160,7 @@ Validation macro F1 fluctuated across epochs, dropping to 88.66% at epoch 15 for
 
 ![Learning curves for the six Part A runs](./Part%20A/results%204/runs/404efcfe5a8be877/learning_curves.png)
 
-*Figure 3. Training loss, validation loss and validation macro F1 across the 20 epochs.*
+*Figure 4. Training loss, validation loss and validation macro F1 across the 20 epochs.*
 
 #### Focus class · Immature granulocytes
 
@@ -182,7 +182,7 @@ Recall changes are calculated before rounding. Flips traded precision for recall
 
 ![Test confusion matrices for the six Part A runs](./Part%20A/results%204/runs/404efcfe5a8be877/test_confusion_matrices.png)
 
-*Figure 4. Columns show seeds 42, 43 and 44. The top row shows runs without augmentation, and the bottom row shows runs with augmentation.*
+*Figure 5. Columns show seeds 42, 43 and 44. The top row shows runs without augmentation, and the bottom row shows runs with augmentation.*
 
 ### Part B · Evaluation, Validation and Critical Analysis
 
@@ -273,27 +273,27 @@ The most frequent directional error was predicting immature granulocytes for tru
 
 ![Examples of test images misclassified by all six Part A runs](./Part%20A/results%204/runs/404efcfe5a8be877/test_always_misclassified.png)
 
-*Figure 5. Examples of test images that all six Part A runs classified incorrectly.*
+*Figure 8. Examples of test images that all six Part A runs classified incorrectly.*
 
 Incorrect cell labels could affect clinical interpretation. BloodMNIST lacks patient demographic metadata, so we cannot determine which patient groups are underrepresented. The scratch CNN is a research and teaching tool. Qualified laboratory staff and clinicians remain responsible for interpreting blood smears.
 
 ### Part B
 
-We used Gradient-weighted Class Activation Mapping (Grad-CAM) to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Grad-CAM was implemented using the final residual block (layer4[-1]) of ResNet-18.. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
+We used Gradient-weighted Class Activation Mapping (Grad-CAM) to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Grad-CAM was implemented using the final residual block (`layer4[-1]`) of ResNet-18. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
 
 ![Grad-CAM visualisations of correctly classified blood-cell images](./Part_B_ResNet18_BloodMNIST/figures/gradcam_correct_predictions.png)
 
-*Figure 8. Grad-CAM visualisations of correctly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside their corresponding heatmap overlays.*
+*Figure 9. Grad-CAM visualisations of correctly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside their corresponding heatmap overlays.*
 
 ![Grad-CAM visualisations of incorrectly classified blood-cell images](./Part_B_ResNet18_BloodMNIST/figures/gradcam_incorrect_predictions.png)
 
-*Figure 9. Grad-CAM visualisations of incorrectly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside heatmap overlays highlighting regions influencing the incorrect predictions.*
+*Figure 10. Grad-CAM visualisations of incorrectly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside heatmap overlays highlighting regions influencing the incorrect predictions.*
 
 We also performed a random-weight sanity check by comparing the trained model's heat map with that of a randomly initialised ResNet-18 using the same test image and target class. This provided a qualitative comparison of explanations generated with and without learned model parameters.
 
 ![Random-weight sanity check comparing trained and randomly initialised ResNet-18](./Part_B_ResNet18_BloodMNIST/figures/gradcam_random_weight_sanity_check.png)
 
-*Figure 10. Random-weight sanity check comparing Grad-CAM visualisations from the trained and randomly initialised ResNet-18 using the same test image and target class.*
+*Figure 11. Random-weight sanity check comparing Grad-CAM visualisations from the trained and randomly initialised ResNet-18 using the same test image and target class.*
 
 Whether the highlighted regions correspond to biologically meaningful features or clinically relevant information remains unverified.
 
