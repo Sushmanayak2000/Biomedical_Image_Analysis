@@ -8,7 +8,7 @@
 
 ## Abstract
 
-We investigated approaches to classifying eight blood cell types from RGB microscopy images using the BloodMNIST dataset. In Part A, we trained a custom convolutional neural network (CNN) from scratch for 20 epochs, comparing training with and without random horizontal and vertical flips across three paired seeds. The model achieved a mean test macro F1 of 97.44% ± 0.23 without augmentation and 97.09% ± 0.40 with augmentation, a mean paired change of approximately −0.36 percentage points. With 20 epochs and three seeds, flips made no clear difference to macro F1. In Part B, we compared an ImageNet-pretrained ResNet-18 with a frozen backbone against a fully fine-tuned model. The fine-tuned model achieved a mean test accuracy of 98.81% ± 0.02, compared with 88.97% ± 0.22 for the frozen model. The fine-tuned Part B setup had the highest reported test accuracy. Its comparison with Part A reflects several changes to the training setup. These findings apply to the BloodMNIST dataset and do not establish generalisation to independent clinical datasets.
+We investigated approaches to classifying eight blood cell types from RGB microscopy images using the BloodMNIST dataset. In Part A, we trained a custom convolutional neural network (CNN) from scratch for 20 epochs, comparing training with and without random horizontal and vertical flips across three paired seeds. The model achieved a mean test macro F1 of 97.44% ± 0.23 without augmentation and 97.09% ± 0.40 with augmentation, a mean paired change of −0.35 percentage points. With 20 epochs and three seeds, flips made no clear difference to macro F1. In Part B, we compared an ImageNet-pretrained ResNet-18 with a frozen backbone against a fully fine-tuned model. The fine-tuned model achieved a mean test accuracy of 98.81% ± 0.02, compared with 88.97% ± 0.22 for the frozen model. The fine-tuned Part B setup had the highest reported test accuracy. Its comparison with Part A reflects several changes to the training setup. These findings apply to the BloodMNIST dataset and do not establish generalisation to independent clinical datasets.
 
 ## Repository structure
 
@@ -53,7 +53,7 @@ Both parts started with the official BloodMNIST splits and removed exact pixel d
 
 Part A checked image shapes, label range and class coverage. For pixel-identical images, we kept the first occurrence in train → validation → test order and used the original row order within each split. One excluded test duplicate had a conflicting label. The split manifest records both labels, and the retained row kept its original label. Training row selection was independent of validation and test labels.
 
-The retained Part A splits contained zero exact pixel duplicates within or across splits. The archive provides image and label arrays, so patient and source overlap could not be verified. The shared template audit flagged five of the 3,421 official test images (about 0.15%) as near-twins of training images. We did not verify which flagged images, if any, remained after exact duplicate removal. Similar training images could make the test score optimistic, and we did not measure the size of that effect. [Template audit](./lab_results/C5_summary.md)
+The retained Part A splits contained zero exact pixel duplicates within or across splits. The archive provides image and label arrays, so patient and source overlap could not be verified. The shared template audit flagged five of the 3,421 official test images (about 0.15%) as potential near-twins of training images. The Part B notebook confirmed that all five pairs were exact pixel duplicates and found no non-identical pairs at the tested threshold. All five flagged test images were excluded from the cleaned test splits used in Parts A and B, so these known duplicate pairs did not contribute to the reported test accuracy. [Template audit](./lab_results/C5_summary.md) · [Part B duplicate investigation](./Part_B_ResNet18_BloodMNIST/Part_B_ResNet18_BloodMNIST.ipynb) · [Part A split manifest](./Part%20A/results%204/split_manifest.json)
 
 ![One retained training example from each BloodMNIST class](./Part%20A/results%204/bloodmnist_class_grid.png)
 
@@ -148,7 +148,7 @@ The paired changes below are the scores with augmentation minus the scores witho
 | 43 | +0.18 | +0.25 | −0.05 |
 | 44 | −0.23 | −0.36 | −0.08 |
 
-**With 20 epochs and three seeds, flips made no clear difference to macro F1.** One seed improved and two declined, with a mean paired change of approximately **−0.36 pp**, on the same scale as the seed-to-seed spread. Balanced accuracy declined in all three pairs, with a mean paired change of −0.41 pp.
+**With 20 epochs and three seeds, flips made no clear difference to macro F1.** One seed improved and two declined, with a mean paired change of **−0.35 pp**, on the same scale as the seed-to-seed spread. Balanced accuracy declined in all three pairs, with a mean paired change of −0.41 pp.
 
 #### Limitations
 
@@ -216,7 +216,7 @@ Fine-tuning improved immature granulocyte recall by 13.59 percentage points, alt
 
 - **Dataset generalisation** — BloodMNIST is a benchmark dataset, and performance on it does not guarantee similar results on images from other hospitals, laboratories or microscopy systems. External validation is required.
 - **Patient-level independence** — Patient identifiers were unavailable, so we could not verify whether images from the same patient appeared across different dataset splits.
-- **Near-duplicate images** — The shared template flagged five near-twins on the official splits. Whether those images remained in the cleaned Part B test split is unverified.
+- **Near-duplicate images** — All five potential near-twins flagged by the shared template were confirmed as exact duplicates and removed from the test split. The similarity screen found no non-identical pairs at its tested threshold.
 - **Class similarity** — Remaining confusion between neutrophils and immature granulocytes suggests that visually similar cell categories are still challenging to distinguish.
 - **Pretraining limitations** — ImageNet features were originally learned from natural images. The improvement after fine-tuning suggests that adapting these features to blood-cell microscopy was important.
 - **Explainability** — Grad-CAM highlights image regions associated with predictions. Whether these regions correspond to biologically meaningful features remains unverified.
