@@ -119,8 +119,7 @@ python -m pip install -r requirements.txt
 
 - **Reproducibility and training configuration** — We controlled random seeds across Python, NumPy and PyTorch, using seeds 42, 43 and 44. Deterministic cuDNN settings were enabled where supported. Both model configurations used the same cleaned dataset splits, with 11,951 training, 1,709 validation and 3,415 test images.
 - **Checkpoint selection** — For each run, the model checkpoint with the highest validation accuracy was selected. The test split was reserved for final evaluation and was not used for checkpoint selection.
-- **Saved outputs** — The notebook generates training histories, validation and test metrics, classification reports, confusion matrices, bootstrap confidence intervals, Grad-CAM visualisations and prediction examples. Model checkpoints are saved in the `results/checkpoints/` directory.
-
+- **Saved outputs** — - **Saved outputs** — The notebook generates training histories, validation and test metrics, classification reports, confusion matrices, bootstrap confidence intervals, Grad-CAM visualisations and prediction examples. Training histories are saved as CSV files in `results/histories/`, test performance summaries and bootstrap results are saved in `results/`, and model checkpoints are saved in `results/checkpoints/`. Grad-CAM and confusion matrix figures are saved in `figures/`.
 ## 5 · Evaluation, validation and critical analysis (15%)
 
 ### Test accuracy across the project
