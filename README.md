@@ -85,8 +85,8 @@ We investigated whether fine-tuning an ImageNet-pretrained ResNet-18 improves bl
 
 We compared two configurations:
 
-- **Frozen ResNet-18** — The pretrained backbone remained frozen, and only the final classification layer was trained to predict the eight BloodMNIST classes.
-- **Fine-tuned ResNet-18** — All network layers, including the pretrained backbone and final classification layer, were trainable, allowing the model to adapt its features to the target dataset.
+- **Frozen ResNet-18:** The pretrained backbone remained frozen, and only the final classification layer was trained to predict the eight BloodMNIST classes.
+- **Fine-tuned ResNet-18:** All network layers, including the pretrained backbone and final classification layer, were trainable, allowing the model to adapt its features to the target dataset.
 
 Both configurations used the AdamW optimiser and cross-entropy loss, with a weight decay of 0.0001. The frozen model used a learning rate of 0.001, while the fine-tuned model used a lower learning rate of 0.0001. Each configuration was trained for 10 epochs per run, with a batch size of 64 and three random seeds (42, 43 and 44).
 
@@ -184,7 +184,7 @@ Recall changes are calculated before rounding. Flips traded precision for recall
 
 *Figure 4. Columns show seeds 42, 43 and 44. The top row shows runs without augmentation, and the bottom row shows runs with augmentation.*
 
-### Part B · Evaluation, validation and critical analysis
+### Part B · Evaluation, Validation and Critical Analysis
 
 #### Overall performance
 
@@ -197,6 +197,10 @@ We evaluated both ResNet-18 configurations on the same duplicate-cleaned test se
 
 Fine-tuning improved test accuracy by 9.84 percentage points and macro F1 by 10.80 percentage points. The low standard deviations across the three runs indicate consistent performance. Overall, adapting the pretrained backbone to BloodMNIST substantially improved classification compared with training only the final classification layer.
 
+![Training and validation loss curves for frozen and fine-tuned ResNet-18](./Part_B_ResNet18_BloodMNIST/figures/loss_curves_comparison.png)
+
+*Figure 6. Training and validation loss curves for frozen and fine-tuned ResNet-18 across three random seeds over 10 epochs.*
+
 #### Validation and class-wise analysis
 
 For each run, we selected the checkpoint with the highest validation accuracy and reserved the test set for final evaluation. We used accuracy, macro precision, macro recall and macro F1 to assess overall and class-balanced performance.
@@ -205,7 +209,11 @@ The fine-tuned model achieved improved performance across all eight classes. How
 
 These errors indicate that the distinction between neutrophils and immature granulocytes remained particularly challenging. The 51 neutrophil-to-immature-granulocyte errors represented approximately 2.56% of pooled neutrophil test predictions across the three runs, while the reverse errors represented approximately 1.21% of pooled immature-granulocyte predictions.
 
-#### Focus-class analysis · Immature granulocytes
+![Aggregated confusion matrix for fine-tuned ResNet-18 across three random seeds](./Part_B_ResNet18_BloodMNIST/figures/aggregated_finetuned_confusion_matrix.png)
+
+*Figure 6. Aggregated confusion matrix for the fine-tuned ResNet-18 across seeds 42, 43 and 44. Rows represent true classes and columns represent predicted classes.*
+
+#### Focus-class analysis: Immature granulocytes
 
 We examined immature granulocyte recall separately because of its visual similarity to other granulocyte types.
 
@@ -214,17 +222,44 @@ We examined immature granulocyte recall separately because of its visual similar
 | Frozen ResNet-18 | 84.80 | 81.98–87.56 |
 | Fine-tuned ResNet-18 | 98.39 | 97.58–99.08 |
 
-Fine-tuning improved immature granulocyte recall by 13.59 percentage points, although some confusion with neutrophils remained.
+Fine-tuning improved immature granulocyte recall by 13.59 percentage points. This demonstrates a substantial improvement in identifying the focus class, although some confusion with neutrophils remained.
 
 #### Critical analysis and limitations
 
-- **Dataset generalisation** — BloodMNIST is a benchmark dataset, and performance on it does not guarantee similar results on images from other hospitals, laboratories or microscopy systems. External validation is required.
-- **Patient-level independence** — Patient identifiers were unavailable, so we could not verify whether images from the same patient appeared across different dataset splits.
-- **Near-duplicate images** — All five potential near-twins flagged by the shared template were confirmed as exact duplicates and removed from the test split. The similarity screen found no non-identical pairs at its tested threshold.
-- **Class similarity** — Remaining confusion between neutrophils and immature granulocytes suggests that visually similar cell categories are still challenging to distinguish.
-- **Pretraining limitations** — ImageNet features were originally learned from natural images. The improvement after fine-tuning suggests that adapting these features to blood-cell microscopy was important.
-- **Explainability** — Grad-CAM highlights image regions associated with predictions. Whether these regions correspond to biologically meaningful features remains unverified.
-- **Clinical applicability** — The model has been evaluated on a benchmark dataset. Expert review and independent clinical validation would be necessary before practical use.
+Despite its strong test performance, the model has several limitations:
+
+- **Dataset generalisation:** BloodMNIST is a benchmark dataset, and performance on it does not guarantee similar results on images from other hospitals, laboratories or microscopy systems. External validation is required.
+
+- **Patient-level independence:** Patient identifiers were unavailable, so we could not verify whether images from the same patient appeared across different dataset splits.
+
+- **Near-duplicate images:** The initial audit identified five potential near-twin pairs between the training and testing sets. Pixel-level comparison confirmed that all five were exact duplicates, which were removed during the duplicate-removal procedure. Patient-level or source-level overlap could not be verified because the dataset does not provide patient or source identifiers.
+
+- **Class similarity:** Remaining confusion between neutrophils and immature granulocytes suggests that visually similar cell categories are still challenging to distinguish.
+
+- **Pretraining limitations:** ImageNet features were originally learned from natural images rather than blood-cell microscopy. The improvement after fine-tuning suggests that adapting these features to the target dataset was important.
+
+- **Explainability:** Grad-CAM highlights image regions influencing predictions, but it cannot prove that the model relies on biologically meaningful features.
+
+- **Clinical applicability:** The model has only been evaluated on a benchmark dataset and should not be considered a diagnostic tool. Expert review and independent clinical validation would be necessary before practical use.
+
+Overall, fine-tuning ResNet-18 substantially improved classification performance and immature granulocyte recall. However, remaining class confusion, dataset limitations and the absence of external clinical validation mean that these results demonstrate strong benchmark performance rather than established clinical reliability.
+
+#### Comparison across project experiments and reference baselines
+
+The following table brings together the shared Baseline Model Experiments reference baselines and the two main project experiments. The Baseline Model Experiments baselines were evaluated using the original test split, whereas the project models were evaluated using the duplicate-cleaned test split.
+
+| Experiment | Model / condition | Main approach | Test split | Accuracy (%) |
+|---|---|---|---:|---:|
+| Baseline Model Experiments reference | Majority-class baseline | Predicts the most frequent class | 3,421 | 19.5 |
+| Baseline Model Experiments reference | Random Forest | Colour histograms and 8 × 8 image thumbnails | 3,421 | 93.4 |
+| Part A | Scratch CNN without augmentation | CNN trained from scratch | 3,415 | 97.44 ± 0.17 |
+| Part A | Scratch CNN with augmentation | CNN trained from scratch with horizontal and vertical flips | 3,415 | 97.08 ± 0.47 |
+| Part B | Frozen ResNet-18 | ImageNet-pretrained backbone frozen; classifier trained | 3,415 | 88.97 ± 0.22 |
+| Part B | Fine-tuned ResNet-18 | ImageNet-pretrained backbone and classifier fine-tuned | 3,415 | 98.81 ± 0.02 |
+
+Part A investigated the effect of horizontal and vertical flip augmentation on a custom CNN trained from scratch, while Part B examined the effect of adapting an ImageNet-pretrained ResNet-18 to BloodMNIST by comparing frozen and fine-tuned configurations. Both project experiments used the same duplicate-cleaned dataset splits, but differed in model architecture, input resolution, preprocessing and training strategy.
+
+The Baseline Model Experiments majority-class and Random Forest results provide additional reference points. However, they were obtained using the original test split rather than the duplicate-cleaned test split used in the final project experiments. Therefore, the results provide contextual comparisons rather than a strictly controlled head-to-head evaluation. Overall, fine-tuned ResNet-18 achieved the highest accuracy among the reported approaches, while the two project experiments investigated different aspects of CNN-based blood-cell classification.
 
 ## 6 · Explainability, ethics and clinical responsibility (5%)
 
