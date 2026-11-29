@@ -275,11 +275,25 @@ Incorrect cell labels could affect clinical interpretation. BloodMNIST lacks pat
 
 ### Part B
 
-We used Grad-CAM to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
+We used Gradient-weighted Class Activation Mapping (Grad-CAM) to examine image regions associated with predictions made by the fine-tuned ResNet-18 model. Grad-CAM was implemented using the final convolutional layer (layer4) of ResNet-18. Visualisations were generated for correctly and incorrectly classified test images using the model trained with seed 42. This allowed us to qualitatively inspect the regions associated with predictions and errors.
 
-We also performed a random-weight sanity check by comparing the trained model’s heat map with that of a randomly initialised ResNet-18 using the same test image. This provided a qualitative comparison of explanations generated with and without learned model parameters. Whether the highlighted regions correspond to biologically meaningful features or clinically relevant information remains unverified.
+![Grad-CAM visualisations of correctly classified blood-cell images](./Part_B_ResNet18_BloodMNIST/figures/gradcam_correct_predictions.png)
 
-Incorrect blood-cell classifications could affect subsequent clinical interpretation. The model is intended for research and education. Both approaches require further evaluation using independent datasets, different patient populations, imaging systems and staining protocols. Qualified laboratory professionals and clinicians remain responsible for interpreting blood-cell images.
+*Figure 8. Grad-CAM visualisations of correctly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside their corresponding heatmap overlays.*
+
+![Grad-CAM visualisations of incorrectly classified blood-cell images](./Part_B_ResNet18_BloodMNIST/figures/gradcam_incorrect_predictions.png)
+
+*Figure 9. Grad-CAM visualisations of incorrectly classified BloodMNIST test images using the fine-tuned ResNet-18 model trained with seed 42. Original images are shown alongside heatmap overlays highlighting regions influencing the incorrect predictions.*
+
+We also performed a random-weight sanity check by comparing the trained model's heat map with that of a randomly initialised ResNet-18 using the same test image and target class. This provided a qualitative comparison of explanations generated with and without learned model parameters.
+
+![Random-weight sanity check comparing trained and randomly initialised ResNet-18](./Part_B_ResNet18_BloodMNIST/figures/gradcam_random_weight_sanity_check.png)
+
+*Figure 10. Random-weight sanity check comparing Grad-CAM visualisations from the trained and randomly initialised ResNet-18 using the same test image and target class.*
+
+Whether the highlighted regions correspond to biologically meaningful features or clinically relevant information remains unverified.
+
+Incorrect blood-cell classifications could affect subsequent clinical interpretation. The model is intended for research and education. It requires further evaluation using independent datasets, different patient populations, imaging systems and staining protocols. Qualified laboratory professionals and clinicians remain responsible for interpreting blood-cell images.
 
 ## 7 · Use of AI tools (5%)
 
@@ -291,12 +305,15 @@ For Part B, ChatGPT helped explain ResNet-18 and PyTorch concepts, troubleshoot 
 
 With 20 epochs and three seeds, flips made no clear difference to macro F1 in Part A. For immature granulocytes, higher average recall came with lower precision and lower class F1.
 
-In Part B, fine-tuning ImageNet-pretrained ResNet-18 improved mean test accuracy from **88.97%** with a frozen backbone to **98.81%**. Both configurations used the same augmentation, so the Part B comparison measures the effect of the fine-tuning setup.
+In Part B, fine-tuning the ImageNet-pretrained ResNet-18 improved mean test accuracy from 88.97% with a frozen backbone to 98.81%. Both configurations used the same data augmentation and evaluation splits, allowing us to examine the impact of fine-tuning within the ResNet-18 setup. The fine-tuned model also achieved a higher macro F1 of 98.91%, compared with 88.11% for the frozen model.
+
+Overall, this project demonstrated the application of CNN-based approaches to classifying eight blood-cell types using the BloodMNIST dataset. The two experiments explored different modelling strategies: training a custom CNN from scratch and applying transfer learning with an ImageNet-pretrained ResNet-18. The fine-tuned ResNet-18 achieved the highest reported test accuracy among the evaluated approaches. However, differences in architecture, input resolution, preprocessing and training strategy mean that the results do not establish a controlled comparison between scratch training and transfer learning. Despite the strong benchmark performance, remaining confusion between visually similar cell types and the lack of independent clinical validation highlight the need for further evaluation before these models could be considered for clinical applications.
 
 ### Future work
 
-To test whether augmentation helps a pretrained model, compare matched fine-tuned ResNet-18 runs with and without augmentation under the same seed, dataset split, input resolution and training schedule.
+### Part B · Future work
 
+To investigate whether data augmentation benefits a pretrained model, future experiments could compare fine-tuned ResNet-18 models trained with and without augmentation. Both configurations should use the same random seeds, dataset splits, input resolution, optimiser and training schedule so that the effect of augmentation can be evaluated more directly.
 ## References
 
 1. Acevedo, A., et al. (2020). A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. *Data in Brief*. https://doi.org/10.1016/j.dib.2020.105474
